@@ -6,6 +6,8 @@ A function that loads a JS file and transforms, bundles and compresses its conte
 
 ## Install
 
+Requires Node.js 24.15.0 or newer.
+
 ```
 npm install rosid-handler-js-next
 ```

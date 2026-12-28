@@ -10,8 +10,10 @@ const rollup = require('./rollup.js')
  */
 // eslint-disable-next-line require-await
 module.exports = async function (filePath, options = {}) {
+  /* eslint-disable unicorn/prefer-type-error -- Keep the public Error type for invalid arguments. */
   if (typeof filePath !== 'string') throw new Error(`'filePath' must be a string`)
   if (typeof options !== 'object') throw new Error(`'options' must be undefined or an object`)
+  /* eslint-enable unicorn/prefer-type-error */
 
   options = Object.assign(
     {
@@ -31,7 +33,7 @@ module.exports = async function (filePath, options = {}) {
  * @returns {string} File extension.
  */
 module.exports.in = function (options) {
-  return options != null && options.in != null ? options.in : '.js'
+  return options == null || options.in == null ? '.js' : options.in
 }
 
 /**
@@ -42,7 +44,7 @@ module.exports.in = function (options) {
  * @returns {string} File extension.
  */
 module.exports.out = function (options) {
-  return options != null && options.out != null ? options.out : '.js'
+  return options == null || options.out == null ? '.js' : options.out
 }
 
 /**
